@@ -191,6 +191,7 @@ func (s *sendHandler) SendMedia(ctx *gin.Context) {
 		var quoted send_service.QuotedStruct
 		quoted.MessageID = ctx.PostForm("quoted.messageId")
 		quoted.Participant = ctx.PostForm("quoted.participant")
+		quoted.Text = ctx.PostForm("quoted.text")
 
 		// Get file
 		file, err := ctx.FormFile("file")
