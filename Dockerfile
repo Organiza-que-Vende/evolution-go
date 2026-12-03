@@ -14,8 +14,8 @@ COPY whatsmeow-lib/ ./whatsmeow-lib/
 # Fallback: clona o whatsmeow oficial (tulir) FIXADO num commit (build deterministico).
 # Mantenha este hash igual ao gitlink do submodulo whatsmeow-lib e ao go.mod/go.sum.
 # Para atualizar: git -C whatsmeow-lib fetch && git -C whatsmeow-lib checkout <sha>,
-# troque o sha abaixo, rode go mod tidy, build/vet/test e abra PR. O hash ate 02/12/2026 e main do tulir.
-ARG WHATSMEOW_REF=f9f3b1a41006e943fb35f90a72958c2415ec9a9c
+# troque o sha abaixo, rode go mod tidy, build/vet/test e abra PR. Este hash (5403881, 02/11/2026) e o que o submodulo ja compila; atualizar o whatsmeow e um PR separado, testado na Sara DEV.
+ARG WHATSMEOW_REF=54038813c47f3f351eb6fcaafab0e1b99d676850
 RUN if [ ! -f "./whatsmeow-lib/go.mod" ]; then \
       rm -rf ./whatsmeow-lib && \
       git clone https://github.com/tulir/whatsmeow.git ./whatsmeow-lib && \
