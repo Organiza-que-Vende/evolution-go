@@ -11,15 +11,11 @@ COPY go.mod go.sum ./
 COPY whatsmeow-lib/ ./whatsmeow-lib/
 
 # Fallback para ambientes como Easypanel (que baixam o zip do repositório sem submódulos).
-# Clona SEMPRE o main mais recente do whatsmeow oficial (tulir) para que cada
-# redeploy traga o proto novo e o "Client outdated (405)" se resolva sozinho,
-# sem precisar atualizar um SHA a mao. Trade-off: build nao-determinístico — se
-# o tulir publicar uma mudança de API, o build do deploy pode quebrar; o EasyPanel
-# mantem a imagem anterior no ar nesse caso (nao fica sem serviço). O proximo
-# redeploy apos corrigir a API volta a pegar o main novo.
-# Para TRAVAR numa versao conhecida (build determinístico), troque "main" por um
-# SHA: git checkout <sha>.
-ARG WHATSMEOW_REF=main
+# Fallback: clona o whatsmeow oficial (tulir) FIXADO num commit (build deterministico).
+# Mantenha este hash igual ao gitlink do submodulo whatsmeow-lib e ao go.mod/go.sum.
+# Para atualizar: git -C whatsmeow-lib fetch && git -C whatsmeow-lib checkout <sha>,
+# troque o sha abaixo, rode go mod tidy, build/vet/test e abra PR. Este hash (5403881, 02/11/2026) e o que o submodulo ja compila; atualizar o whatsmeow e um PR separado, testado na Sara DEV.
+ARG WHATSMEOW_REF=54038813c47f3f351eb6fcaafab0e1b99d676850
 RUN if [ ! -f "./whatsmeow-lib/go.mod" ]; then \
       rm -rf ./whatsmeow-lib && \
       git clone https://github.com/tulir/whatsmeow.git ./whatsmeow-lib && \
